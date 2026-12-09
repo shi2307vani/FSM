@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work Orders | InsightPro – Field Service Management System</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1>Work Order Management</h1>
+            <p>Create, assign, track, and update field service work orders across Maharashtra.</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-primary" id="btn-new-workorder">+ Create Work Order</button>
+          </div>
+        </div>
+
+        <!-- Summary KPIs -->
+        <section id="wo-summary-kpis" class="kpi-grid-4"></section>
+
+        <!-- Search & Filter Toolbar -->
+        <section class="toolbar">
+          <div class="toolbar-filters">
+            <div class="search-input-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="wo-search" class="form-control" placeholder="Search ID, title, customer, location..." />
+            </div>
+
+            <select id="wo-filter-status" class="form-control filter-select" aria-label="Filter by Status">
+              <option value="">All Statuses</option>
+              <option value="New">New</option>
+              <option value="Assigned">Assigned</option>
+              <option value="In Progress">In Progress</option>
+              <option value="On Hold">On Hold</option>
+              <option value="Overdue">Overdue</option>
+              <option value="Completed">Completed</option>
+              <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <select id="wo-filter-priority" class="form-control filter-select" aria-label="Filter by Priority">
+              <option value="">All Priorities</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Medium">Medium</option>
+              <option value="Low">Low</option>
+            </select>
+
+            <input type="date" id="wo-filter-date" class="form-control filter-select" aria-label="Filter by Due Date" title="Filter by Due Date" />
+
+            <button type="button" class="btn btn-secondary btn-sm" id="wo-clear-filters">Clear Filters</button>
+          </div>
+        </section>
+
+        <!-- Work Orders Table -->
+        <section class="card">
+          <div class="card-header">
+            <div class="card-title-group">
+              <h3>Work Orders Directory</h3>
+              <p id="wo-table-count">Loading work orders...</p>
+            </div>
+          </div>
+          <div class="card-body no-pad">
+            <div class="table-responsive">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Work Order ID</th>
+                    <th>Title &amp; Customer</th>
+                    <th>Service Type</th>
+                    <th>Territory</th>
+                    <th>Technician</th>
+                    <th>Priority</th>
+                    <th>Dates (Created / Due)</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="wo-table-body"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Create / Edit Work Order Modal -->
+  <div id="wo-form-modal" class="modal-overlay">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="wo-modal-title">Create Work Order</h3>
+        <button type="button" class="modal-close" id="wo-modal-close">✕</button>
+      </div>
+      <form id="wo-form" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="wo-id">Work Order ID <span class="required">*</span></label>
+              <input type="text" id="wo-id" class="form-control" readonly />
+              <span class="form-error" id="err-wo-id"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wo-service-type">Service Type <span class="required">*</span></label>
+              <select id="wo-service-type" class="form-control" required>
+                <option value="">Select Service Type</option>
+                <option value="Preventive Maintenance">Preventive Maintenance</option>
+                <option value="Corrective Maintenance">Corrective Maintenance</option>
+                <option value="Emergency Repair">Emergency Repair</option>
+                <option value="Installation">Installation</option>
+                <option value="Inspection">Inspection</option>
+              </select>
+              <span class="form-error" id="err-wo-service-type"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="wo-title">Work Order Title <span class="required">*</span></label>
+              <input type="text" id="wo-title" class="form-control" placeholder="e.g. Chiller Compressor Inspection" required />
+              <span class="form-error" id="err-wo-title"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wo-customer">Customer / Organization <span class="required">*</span></label>
+              <input type="text" id="wo-customer" class="form-control" placeholder="e.g. Sahyadri Tech Park Pvt Ltd" required />
+              <span class="form-error" id="err-wo-customer"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wo-territory">Service Territory <span class="required">*</span></label>
+              <select id="wo-territory" class="form-control" required>
+                <option value="">Select Territory</option>
+                <option value="Pune">Pune</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Nashik">Nashik</option>
+                <option value="Nagpur">Nagpur</option>
+                <option value="Chhatrapati Sambhajinagar">Chhatrapati Sambhajinagar</option>
+                <option value="Kolhapur">Kolhapur</option>
+              </select>
+              <span class="form-error" id="err-wo-territory"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wo-contact-person">Contact Person <span class="required">*</span></label>
+              <input type="text" id="wo-contact-person" class="form-control" placeholder="Site coordinator name" required />
+              <span class="form-error" id="err-wo-contact-person"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wo-contact-phone">Contact Phone <span class="required">*</span></label>
+              <input type="tel" id="wo-contact-phone" class="form-control" placeholder="+91 98220 11223" required />
+              <span class="form-error" id="err-wo-contact-phone"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="wo-address">Site Location Address <span class="required">*</span></label>
+              <input type="text" id="wo-address" class="form-control" placeholder="MIDC / IT Park / Street address" required />
+              <span class="form-error" id="err-wo-address"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wo-priority">Priority <span class="required">*</span></label>
+              <select id="wo-priority" class="form-control" required>
+                <option value="Low">Low</option>
+                <option value="Medium" selected>Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+              </select>
+              <span class="form-error" id="err-wo-priority"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wo-status">Status <span class="required">*</span></label>
+              <select id="wo-status" class="form-control" required>
+                <option value="New">New</option>
+                <option value="Assigned">Assigned</option>
+                <option value="In Progress">In Progress</option>
+                <option value="On Hold">On Hold</option>
+                <option value="Completed">Completed</option>
+                <option value="Cancelled">Cancelled</option>
+              </select>
+              <span class="form-error" id="err-wo-status"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wo-technician">Assigned Technician</label>
+              <select id="wo-technician" class="form-control"></select>
+              <span class="form-error" id="err-wo-technician"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wo-estimated-hours">Estimated Hours</label>
+              <input type="number" id="wo-estimated-hours" class="form-control" min="0.5" step="0.5" value="3" />
+              <span class="form-error" id="err-wo-estimated-hours"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wo-created-date">Work Order Date <span class="required">*</span></label>
+              <input type="date" id="wo-created-date" class="form-control" required />
+              <span class="form-error" id="err-wo-created-date"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="wo-due-date">Due Date <span class="required">*</span></label>
+              <input type="date" id="wo-due-date" class="form-control" required />
+              <span class="form-error" id="err-wo-due-date"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="wo-description">Scope / Issue Description</label>
+              <textarea id="wo-description" class="form-control" placeholder="Describe asset symptoms, safety instructions, or maintenance checklist..."></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="wo-form-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="wo-form-submit">Save Work Order</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- View Work Order Details Modal -->
+  <div id="wo-view-modal" class="modal-overlay">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="wo-view-title">Work Order Details</h3>
+        <button type="button" class="modal-close" id="wo-view-close">✕</button>
+      </div>
+      <div class="modal-body" id="wo-view-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="wo-view-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/workorders.js"></script>
+</body>
+</html>

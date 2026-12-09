@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | InsightPro – Field Service Management System</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1>Field Service Command Center</h1>
+            <p>Monitor live work orders, technician workload, and spare parts inventory.</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-secondary" id="dashboard-export-btn">Export JSON</button>
+            <a href="./workorders.html?action=new" class="btn btn-primary">+ New Work Order</a>
+          </div>
+        </div>
+
+        <section id="dashboard-kpi-grid" class="kpi-grid"></section>
+
+        <section class="dashboard-grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3>Work Order Trend</h3>
+                <p>Monthly created vs completed service orders</p>
+              </div>
+              <a href="./workorders.html" class="btn btn-sm btn-ghost">View All</a>
+            </div>
+            <div class="card-body">
+              <div id="wo-trend-chart" class="chart-container"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3>Service Performance</h3>
+                <p>Status distribution across all work orders</p>
+              </div>
+              <a href="./workorders.html" class="btn btn-sm btn-ghost">Work Orders</a>
+            </div>
+            <div class="card-body">
+              <div id="service-performance-chart"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3>Technician Status</h3>
+                <p>Live workforce availability & roster</p>
+              </div>
+              <a href="./technicians.html" class="btn btn-sm btn-ghost">Manage Team</a>
+            </div>
+            <div class="card-body">
+              <div id="tech-status-widget"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3>Technician Utilization</h3>
+                <p>Active workload capacity per field engineer</p>
+              </div>
+              <a href="./technicians.html" class="btn btn-sm btn-ghost">Details</a>
+            </div>
+            <div class="card-body">
+              <div id="tech-utilization-widget"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="dashboard-grid-equal">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3>Spare Parts Inventory</h3>
+                <p>Stock levels & low-stock alerts</p>
+              </div>
+              <a href="./inventory.html" class="btn btn-sm btn-ghost">Inventory</a>
+            </div>
+            <div class="card-body">
+              <div id="spare-parts-widget"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title-group">
+                <h3>Recent Service Activity</h3>
+                <p>Latest operational updates & completions</p>
+              </div>
+              <a href="./workorders.html" class="btn btn-sm btn-ghost">View Orders</a>
+            </div>
+            <div class="card-body">
+              <div id="recent-activity-widget"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

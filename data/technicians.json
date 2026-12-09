@@ -1,0 +1,122 @@
+[
+  {
+    "id": "TECH-101",
+    "name": "Rajesh Kulkarni",
+    "phone": "+91 98230 41201",
+    "email": "rajesh.kulkarni@insightpro.in",
+    "specialization": "HVAC & Chiller Systems",
+    "territory": "Pune",
+    "region": "Western Maharashtra",
+    "status": "On Duty",
+    "experienceYears": 9,
+    "rating": 4.9
+  },
+  {
+    "id": "TECH-102",
+    "name": "Sneha Deshmukh",
+    "phone": "+91 98201 55312",
+    "email": "sneha.deshmukh@insightpro.in",
+    "specialization": "Electrical & Switchgear",
+    "territory": "Mumbai",
+    "region": "Konkan",
+    "status": "On Duty",
+    "experienceYears": 7,
+    "rating": 4.8
+  },
+  {
+    "id": "TECH-103",
+    "name": "Vikram Patil",
+    "phone": "+91 97650 32145",
+    "email": "vikram.patil@insightpro.in",
+    "specialization": "Industrial Automation & PLC",
+    "territory": "Pune",
+    "region": "Western Maharashtra",
+    "status": "Available",
+    "experienceYears": 6,
+    "rating": 4.7
+  },
+  {
+    "id": "TECH-104",
+    "name": "Priya Joshi",
+    "phone": "+91 98192 67834",
+    "email": "priya.joshi@insightpro.in",
+    "specialization": "Fire & Safety Systems",
+    "territory": "Mumbai",
+    "region": "Konkan",
+    "status": "On Duty",
+    "experienceYears": 8,
+    "rating": 4.9
+  },
+  {
+    "id": "TECH-105",
+    "name": "Amit Shinde",
+    "phone": "+91 94222 89012",
+    "email": "amit.shinde@insightpro.in",
+    "specialization": "DG Sets & Power Backup",
+    "territory": "Nashik",
+    "region": "North Maharashtra",
+    "status": "Available",
+    "experienceYears": 5,
+    "rating": 4.6
+  },
+  {
+    "id": "TECH-106",
+    "name": "Rohan Jadhav",
+    "phone": "+91 98225 74190",
+    "email": "rohan.jadhav@insightpro.in",
+    "specialization": "HVAC & Refrigeration",
+    "territory": "Nagpur",
+    "region": "Vidarbha",
+    "status": "On Duty",
+    "experienceYears": 7,
+    "rating": 4.7
+  },
+  {
+    "id": "TECH-107",
+    "name": "Kavita Bhosale",
+    "phone": "+91 94231 50821",
+    "email": "kavita.bhosale@insightpro.in",
+    "specialization": "CNC & Hydraulic Systems",
+    "territory": "Chhatrapati Sambhajinagar",
+    "region": "Marathwada",
+    "status": "Available",
+    "experienceYears": 6,
+    "rating": 4.8
+  },
+  {
+    "id": "TECH-108",
+    "name": "Saurabh Sawant",
+    "phone": "+91 98234 19076",
+    "email": "saurabh.sawant@insightpro.in",
+    "specialization": "Water Treatment & Pumps",
+    "territory": "Kolhapur",
+    "region": "Western Maharashtra",
+    "status": "On Leave",
+    "experienceYears": 4,
+    "rating": 4.5
+  },
+  {
+    "id": "TECH-109",
+    "name": "Neha Gokhale",
+    "phone": "+91 98670 43219",
+    "email": "neha.gokhale@insightpro.in",
+    "specialization": "Building Management Systems",
+    "territory": "Mumbai",
+    "region": "Konkan",
+    "status": "Unavailable",
+    "experienceYears": 5,
+    "rating": 4.6
+  },
+  {
+    "id": "TECH-110",
+    "name": "Manoj More",
+    "phone": "+91 97640 88211",
+    "email": "manoj.more@insightpro.in",
+    "specialization": "Solar & UPS Systems",
+    "territory": "Nagpur",
+    "region": "Vidarbha",
+    "status": "Available",
+    "experienceYears": 6,
+    "rating": 4.7
+  }
+]

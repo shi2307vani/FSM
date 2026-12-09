@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Technicians | InsightPro – Field Service Management System</title>
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/components.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <link rel="stylesheet" href="../css/responsive.css" />
+</head>
+<body>
+  <div class="app-layout">
+    <aside id="app-sidebar" class="sidebar"></aside>
+    <div id="sidebar-backdrop" class="sidebar-backdrop"></div>
+
+    <div class="main-wrapper">
+      <header id="app-topbar" class="topbar"></header>
+
+      <main class="page-content">
+        <div class="page-header">
+          <div class="page-header-title">
+            <h1>Technician Management</h1>
+            <p>Manage field engineers, territory coverage, availability, and active assignments.</p>
+          </div>
+          <div class="page-header-actions">
+            <button type="button" class="btn btn-primary" id="btn-new-tech">+ Add Technician</button>
+          </div>
+        </div>
+
+        <section id="tech-summary-kpis" class="kpi-grid-4"></section>
+
+        <section class="toolbar">
+          <div class="toolbar-filters">
+            <div class="search-input-box">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input type="search" id="tech-search" class="form-control" placeholder="Search ID, name, specialization, email..." />
+            </div>
+
+            <select id="tech-filter-status" class="form-control filter-select">
+              <option value="">All Statuses</option>
+              <option value="Available">Available</option>
+              <option value="On Duty">On Duty</option>
+              <option value="On Leave">On Leave</option>
+              <option value="Unavailable">Unavailable</option>
+            </select>
+
+            <select id="tech-filter-territory" class="form-control filter-select">
+              <option value="">All Territories</option>
+              <option value="Pune">Pune</option>
+              <option value="Mumbai">Mumbai</option>
+              <option value="Nashik">Nashik</option>
+              <option value="Nagpur">Nagpur</option>
+              <option value="Chhatrapati Sambhajinagar">Chhatrapati Sambhajinagar</option>
+              <option value="Kolhapur">Kolhapur</option>
+            </select>
+
+            <button type="button" class="btn btn-secondary btn-sm" id="tech-clear-filters">Clear</button>
+          </div>
+        </section>
+
+        <section id="tech-cards-grid" class="tech-grid"></section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Technician Modal -->
+  <div id="tech-form-modal" class="modal-overlay">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="tech-modal-title">Add Technician</h3>
+        <button type="button" class="modal-close" id="tech-modal-close">✕</button>
+      </div>
+      <form id="tech-form" novalidate>
+        <div class="modal-body">
+          <div class="form-grid">
+            <div class="form-group">
+              <label class="form-label" for="tech-id">Technician ID <span class="required">*</span></label>
+              <input type="text" id="tech-id" class="form-control" readonly />
+              <span class="form-error" id="err-tech-id"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tech-status">Availability Status <span class="required">*</span></label>
+              <select id="tech-status" class="form-control" required>
+                <option value="Available">Available</option>
+                <option value="On Duty">On Duty</option>
+                <option value="On Leave">On Leave</option>
+                <option value="Unavailable">Unavailable</option>
+              </select>
+              <span class="form-error" id="err-tech-status"></span>
+            </div>
+
+            <div class="form-group full-width">
+              <label class="form-label" for="tech-name">Full Name <span class="required">*</span></label>
+              <input type="text" id="tech-name" class="form-control" placeholder="e.g. Rajesh Kulkarni" required />
+              <span class="form-error" id="err-tech-name"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tech-phone">Phone Number <span class="required">*</span></label>
+              <input type="tel" id="tech-phone" class="form-control" placeholder="+91 98230 41201" required />
+              <span class="form-error" id="err-tech-phone"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tech-email">Email Address <span class="required">*</span></label>
+              <input type="email" id="tech-email" class="form-control" placeholder="name@insightpro.in" required />
+              <span class="form-error" id="err-tech-email"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tech-specialization">Specialization <span class="required">*</span></label>
+              <input type="text" id="tech-specialization" class="form-control" placeholder="e.g. HVAC &amp; Chiller Systems" required />
+              <span class="form-error" id="err-tech-specialization"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tech-territory">Assigned Territory <span class="required">*</span></label>
+              <select id="tech-territory" class="form-control" required>
+                <option value="">Select Territory</option>
+                <option value="Pune">Pune</option>
+                <option value="Mumbai">Mumbai</option>
+                <option value="Nashik">Nashik</option>
+                <option value="Nagpur">Nagpur</option>
+                <option value="Chhatrapati Sambhajinagar">Chhatrapati Sambhajinagar</option>
+                <option value="Kolhapur">Kolhapur</option>
+              </select>
+              <span class="form-error" id="err-tech-territory"></span>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tech-experience">Experience (Years)</label>
+              <input type="number" id="tech-experience" class="form-control" min="0" max="50" value="3" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="tech-rating">Performance Rating (1–5)</label>
+              <input type="number" id="tech-rating" class="form-control" min="1" max="5" step="0.1" value="4.5" />
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" id="tech-form-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Technician</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Technician Profile Modal -->
+  <div id="tech-profile-modal" class="modal-overlay">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h3 id="tech-profile-title">Technician Profile</h3>
+        <button type="button" class="modal-close" id="tech-profile-close">✕</button>
+      </div>
+      <div class="modal-body" id="tech-profile-body"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" id="tech-profile-close-btn">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/storage.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/technicians.js"></script>
+</body>
+</html>
