@@ -9,7 +9,7 @@ A complete, interactive, frontend-only **Field Service Management System** built
 1. **Dashboard (`index.html` & `pages/dashboard.html`)**
    - Live KPIs: Total Work Orders, In Progress, Completed, Overdue (derived automatically from due date and status), Average Response Time, and Overall Technician Utilization.
    - Interactive native SVG charts: Work Order Trend (monthly created vs completed) & Service Performance donut chart.
-   - Live operational widgets: Technician Status, Technician Utilization bars, Spare Parts Inventory alerts, and Recent Service Activity.
+   - Live operational widgets: Technician Status, Technician Utilization bars, and Recent Service Activity.
 
 2. **Work Order Management (`pages/workorders.html`)**
    - Full CRUD with auto-generated unique IDs (`WO-2026-XXX`).
@@ -22,11 +22,6 @@ A complete, interactive, frontend-only **Field Service Management System** built
    - Stores contact info (validated phone & email), specialization, Maharashtra territory, and availability (`Available`, `On Duty`, `On Leave`, `Unavailable`).
    - Tracks assigned open work orders and completed job history per technician.
 
-4. **Parts & Tools Management (`pages/inventory.html`)**
-   - Manage spare parts (`PART-XXX`), unique part numbers, quantities, minimum thresholds, and warehouses.
-   - Low-stock & out-of-stock alert banner and badges.
-   - Quick stock replenishment (`+ Stock`) and **Record Parts Used in Work Order** with automatic inventory deduction and persistent **Inventory Transaction History**.
-
 ---
 
 ## Project Structure
@@ -37,24 +32,17 @@ InsightPro/
 ├── pages/
 │   ├── dashboard.html
 │   ├── workorders.html
-│   ├── technicians.html
-│   └── inventory.html
+│   └── technicians.html
 ├── css/
 │   ├── style.css
 │   ├── dashboard.css
 │   ├── components.css
 │   └── responsive.css
 ├── js/
-│   ├── storage.js
-│   ├── main.js
-│   ├── dashboard.js
-│   ├── workorders.js
-│   ├── technicians.js
-│   └── inventory.js
+│   └── app.js               (all dashboard, work order & technician logic)
 ├── data/
 │   ├── workorders.json      (20 sample work orders)
-│   ├── technicians.json     (10 sample technicians)
-│   └── inventory.json       (15 sample spare parts)
+│   └── technicians.json     (10 sample technicians)
 └── README.md
 ```
 
@@ -77,10 +65,10 @@ Then open `http://localhost:8080` in your browser.
 
 ---
 
-## Data Persistence & Backup
+## Data Persistence
 
-- On first load, `js/storage.js` fetches the 3 JSON files in `data/` and stores them in browser **LocalStorage** (`insightpro_*` keys).
+- On first load, `js/app.js` fetches the 2 JSON files in `data/` and stores them in browser **LocalStorage** (`insightpro_*` keys).
 - Subsequent reloads read directly from LocalStorage without overwriting your edits.
-- Use **Export JSON** / **Import JSON** in the sidebar or top-right profile menu to back up or restore your workspace data at any time, or click **Reset Sample Data** to restore the initial dataset.
+- Click **Reset Sample Data** in the sidebar at any time to restore the initial dataset.
 
 > **Note:** LocalStorage is browser-specific. This application is a frontend-only prototype and does not synchronize data across different browsers or devices.

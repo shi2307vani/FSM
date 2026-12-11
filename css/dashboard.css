@@ -432,15 +432,6 @@
   color: var(--text-muted);
 }
 
-/* Parts Usage Row in Completion Form */
-.parts-usage-row {
-  display: grid;
-  grid-template-columns: 1fr 110px 36px;
-  gap: 8px;
-  align-items: center;
-  margin-bottom: 8px;
-}
-
 /* Print Styles for Reports */
 @media print {
   .sidebar,

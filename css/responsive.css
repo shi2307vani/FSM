@@ -87,10 +87,6 @@
     right: -40px;
   }
 
-  .parts-usage-row {
-    grid-template-columns: 1fr 84px 34px;
-  }
-
   .modal-overlay {
     padding: 12px;
   }
